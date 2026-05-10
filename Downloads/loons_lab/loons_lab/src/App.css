@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+/* ===================================================================
+   NCMP — National Case Management Platform
+   Custom Tailwind Theme & Utility Classes
+   "Safe Space" Palette: Deep Navys, Slate Grays, Urgent Red
+   =================================================================== */
+
+@theme {
+  /* — Color Palette — */
+  --color-navy-950: #0a0e1a;
+  --color-navy-900: #0d1224;
+  --color-navy-800: #111827;
+  --color-navy-700: #1a2238;
+  --color-navy-600: #243049;
+  --color-navy-500: #2d3a5c;
+
+  --color-slate-800: #1e293b;
+  --color-slate-700: #334155;
+  --color-slate-600: #475569;
+  --color-slate-500: #64748b;
+  --color-slate-400: #94a3b8;
+  --color-slate-300: #cbd5e1;
+
+  --color-sos-red: #dc2626;
+  --color-sos-red-dark: #991b1b;
+  --color-sos-red-glow: #ef4444;
+
+  --color-safe-teal: #14b8a6;
+  --color-safe-teal-dark: #0d9488;
+
+  --color-trust-blue: #3b82f6;
+  --color-trust-blue-dark: #2563eb;
+
+  --color-amber-warn: #f59e0b;
+  --color-amber-dark: #d97706;
+
+  --color-purple-accent: #8b5cf6;
+  --color-purple-dark: #7c3aed;
+
+  /* — Font Family — */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* — Border Radius — */
+  --radius-card: 1rem;
+  --radius-btn: 0.625rem;
+  --radius-pill: 9999px;
+
+  /* — Shadows — */
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.25);
+  --shadow-glow-teal: 0 0 20px rgba(20, 184, 166, 0.3);
+  --shadow-glow-red: 0 0 20px rgba(220, 38, 38, 0.4);
+  --shadow-elevated: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ===================================================================
+   Base Styles
+   =================================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-navy-950);
+  color: var(--color-slate-300);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+/* ===================================================================
+   SOS Banner Animation
+   =================================================================== */
+
+@keyframes sos-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes slide-in-down {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fade-in-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes progress-fill {
+  from { width: 0%; }
+  to { width: var(--progress-width, 0%); }
+}
+
+.animate-sos-pulse {
+  animation: sos-pulse 2s ease-in-out infinite;
+}
+
+.animate-slide-in-down {
+  animation: slide-in-down 0.5s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ===================================================================
+   Card Hover Effects
+   =================================================================== */
+
+.feature-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(100, 116, 139, 0.2);
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(20, 184, 166, 0.4);
+  box-shadow: var(--shadow-glow-teal);
+}
+
+.feature-card .card-icon {
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover .card-icon {
+  transform: scale(1.1);
+}
+
+/* ===================================================================
+   Quick Exit Button
+   =================================================================== */
+
+.quick-exit-btn {
+  transition: all 0.15s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.quick-exit-btn:hover {
+  box-shadow: var(--shadow-glow-red);
+  transform: scale(1.05);
+}
+
+.quick-exit-btn:active {
+  transform: scale(0.98);
+}
+
+/* ===================================================================
+   Glass Morphism
+   =================================================================== */
+
+.glass {
+  background: rgba(17, 24, 39, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(100, 116, 139, 0.15);
+}
+
+.glass-light {
+  background: rgba(30, 41, 59, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ===================================================================
+   Form Inputs
+   =================================================================== */
+
+.form-input {
+  background: var(--color-navy-800);
+  border: 1px solid rgba(100, 116, 139, 0.3);
+  color: var(--color-slate-300);
+  border-radius: var(--radius-btn);
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  transition: all 0.2s ease;
+  width: 100%;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--color-safe-teal);
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
+}
+
+.form-input::placeholder {
+  color: var(--color-slate-500);
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M4.646 6.646a.5.5 0 0 1 .708 0L8 9.293l2.646-2.647a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.5rem;
+}
+
+/* ===================================================================
+   Step Progress Bar
+   =================================================================== */
+
+.step-indicator {
+  position: relative;
+}
+
+.step-indicator::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 100%;
+  height: 2px;
+  background: var(--color-navy-600);
+  transform: translateY(-50%);
+}
+
+.step-indicator:last-child::after {
+  display: none;
+}
+
+.step-indicator.active::after {
+  background: var(--color-safe-teal);
+}
+
+/* ===================================================================
+   Scrollbar
+   =================================================================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-navy-900);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-navy-600);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-navy-500);
+}
+
+/* ===================================================================
+   Responsive Utilities
+   =================================================================== */
+
+@media (max-width: 768px) {
+  .hero-heading {
+    font-size: 1.75rem !important;
+  }
+}
